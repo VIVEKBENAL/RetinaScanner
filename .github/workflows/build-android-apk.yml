@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build-apk:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -25,14 +25,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            build-tools;35.0.0
-            platforms;android-35
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -41,9 +33,16 @@ jobs:
       - name: Build Android Debug APK
         run: |
           set -o pipefail
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -x "${SDK}/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | sudo "${SDK}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          fi
           gradle -p android assembleDebug --no-daemon --console=plain 2>&1 | tee gradle.log || {
-            MSG=$(tail -n 35 gradle.log | tr '\r\n' '  ')
-            echo "::error title=Gradle Build Error::${MSG}"
+            ERR=$(grep -E "FAILURE:|What went wrong:|error:|Execution failed" -A 4 gradle.log | head -n 30 | tr '\r\n' '  ')
+            if [ -z "$ERR" ]; then
+              ERR=$(tail -n 25 gradle.log | tr '\r\n' '  ')
+            fi
+            echo "::error title=Gradle Build Error::${ERR}"
             exit 1
           }
 
