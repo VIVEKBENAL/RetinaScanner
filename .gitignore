@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+data/
+artifacts/*
+!artifacts/best_model.pt
+!artifacts/eval_metrics.json
+!artifacts/lesion_unet.pt
+!artifacts/idrid_eval_metrics.json
+.DS_Store
