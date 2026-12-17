@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Retina Screening</string>
+    <string name="offline_title">Unable to load Retina Screening</string>
+    <string name="offline_subtitle">Check your internet connection or wait a moment for the cloud server to wake up, then tap Retry.</string>
+    <string name="retry">Retry</string>
+</resources>

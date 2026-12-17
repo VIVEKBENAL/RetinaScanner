@@ -9,4 +9,9 @@ artifacts/*
 !artifacts/eval_metrics.json
 !artifacts/lesion_unet.pt
 !artifacts/idrid_eval_metrics.json
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
 .DS_Store
